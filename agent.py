@@ -14,6 +14,7 @@ NOTE: uAgents / chat-protocol imports follow the current Fetch.ai docs
 pattern; verify against the installed uagents version before deploying.
 """
 
+import os
 import re
 import uuid
 from datetime import datetime, timezone
@@ -26,7 +27,7 @@ from uagents_core.contrib.protocols.chat import (
     chat_protocol_spec,
 )
 
-agent = Agent(name="docwash", seed="docwash-merry-shipmas-2026")
+agent = Agent(name="docwash", seed=os.environ.get("DOCWASH_AGENT_SEED"))
 chat_proto = Protocol(spec=chat_protocol_spec)
 
 # --- deterministic checker -------------------------------------------------
