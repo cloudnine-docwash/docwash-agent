@@ -18,14 +18,18 @@ Docwash is a Fetch.ai uAgents agent implementing the Agent Chat Protocol, design
 
 It returns a fix list to clear before the deadline. The checker is deterministic — no LLM API key required.
 
+## Live agent
+
+Docwash is registered on Agentverse as **@docwash-checker** and is usable directly in [ASI:One](https://asi1.ai): mention `@docwash-checker` in chat and paste the bid text to check.
+
 ## Run locally
 
 ```bash
 pip install -r requirements.txt
-python agent.py
+DOCWASH_AGENT_SEED="your-own-random-seed" python agent.py
 ```
 
-The agent starts locally and prints its address. To use it in ASI:One, register it on [Agentverse](https://agentverse.ai) (hosted or mailbox agent) so it becomes discoverable in ASI:One chat.
+Set `DOCWASH_AGENT_SEED` to your own random string — it determines the local agent's identity, so keep it private and reuse the same value to keep the same address across restarts. The agent starts locally and prints its address. To make your own copy discoverable in ASI:One, register it on [Agentverse](https://agentverse.ai) (hosted or mailbox agent).
 
 ## Test the checker without the agent runtime
 
